@@ -1,0 +1,19 @@
+#![targets("x86_64-linux")]
+
+//! cast — a formally verified Rattle library seed.
+
+/// Exact checked addition: returns `Some(a + b)` if and only if the
+/// mathematical integer sum `a +ℤ b` fits in `i64`, and `None` otherwise.
+#[total]
+pub fn checked_add(a: i64, b: i64) -> Option<i64>
+    ensures { specs.SomeIf result (specs.Fits 64 (a +ℤ b)) (a +ℤ b) }
+{
+    a.checked_add(b)
+}
+
+#[test]
+fn test_checked_add() {
+    assert_eq!(checked_add(2, 3), Some(5));
+    assert_eq!(checked_add(0, 5), Some(5));
+    assert_eq!(checked_add(i64::MAX, 1), None);
+}

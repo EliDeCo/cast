@@ -1,0 +1,15 @@
+[seed]
+name = "cast"
+version = "0.1.0"
+edition = "2026"
+kind = "lib"
+description = "A verified Rattle lib seed: cast"
+license = "Apache-2.0"
+repository = ""
+keywords = []
+
+[toolchain]
+rattle = "0.1.0"
+require_proved = true
+
+[dependencies]
